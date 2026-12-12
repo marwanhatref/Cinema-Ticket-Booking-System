@@ -28,13 +28,9 @@ public class Booking {
             customerId, 
             showId, 
             new ArrayList<String>(seatIds),
-            BookingStatus.RESERVED,
+            BookingStatus.BOOKED,
             LocalDateTime.now()
         );
-    }
-
-    public void markAsPaid(){
-        bookingStatus = BookingStatus.PAID;
     }
     public void cancel(){
         bookingStatus = BookingStatus.CANCELLED;
@@ -45,13 +41,16 @@ public class Booking {
     public String getCustomerId(){
         return customerId;
     }
-    public String getShowID(){
+    public String getShowId(){
         return showId;
     }
-    public BookingStatus getBookingStatus(){
+    public ArrayList<String> getSeatIds(){
+        return seatIds;
+    }
+    public BookingStatus getStatus(){
         return bookingStatus;
     }
-    public LocalDateTime getBookingDateTime(){
+    public LocalDateTime getDateTime(){
         return bookingDateTime;
     }
     @Override
