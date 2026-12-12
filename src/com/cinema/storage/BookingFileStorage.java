@@ -14,7 +14,6 @@ public class BookingFileStorage implements FileStorable<Booking> {
         try(BufferedWriter appender = new BufferedWriter(new FileWriter("data/bookings.txt", true))){
             appender.write(item.toText());             // true arg makes the writer append not overwrite
             appender.newLine();
-            appender.close();
         }
     }
     @Override
@@ -35,7 +34,6 @@ public class BookingFileStorage implements FileStorable<Booking> {
                 );
                 bookings.add(b); // add to the bookings List
             }
-            reader.close();
         }
         return bookings;
     }
@@ -47,7 +45,6 @@ public class BookingFileStorage implements FileStorable<Booking> {
                 writer.write(booking.toText());
                 writer.newLine();
             }
-            writer.close();
         }
         return;
     }
@@ -60,7 +57,6 @@ public class BookingFileStorage implements FileStorable<Booking> {
                 writer.write(booking.toText());
                 writer.newLine();
             }
-            writer.close();
         }
         return;
     }
